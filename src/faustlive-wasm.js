@@ -9,6 +9,8 @@ import dataURL from "@grame/faustwasm/libfaust-wasm/libfaust-wasm.data?url"
 import wasmURL from "@grame/faustwasm/libfaust-wasm/libfaust-wasm.wasm?url"
 import { fetchText } from "./utils/network"
 import { getStorageItemValue, setStorageItemValue } from "./utils/local-storage"
+// The ES module build of faust-ui does not load its styles
+import "@grame/faust-ui/dist/esm/index.css"
 
 /** @type {typeof AudioContext} */
 const AudioContextConstructor = globalThis.AudioContext || globalThis.webkitAudioContext;
@@ -38,9 +40,9 @@ let audio_input = null;
 let DSP = null;
 /** @type {string} */
 let dsp_code = null;
-/** @type {typeof import("./faust-ui/index").FaustUI} */
+/** @type {typeof import("@grame/faust-ui").FaustUI} */
 let FaustUI;
-/** @type {import("./faust-ui/index").FaustUI} */
+/** @type {import("@grame/faust-ui").FaustUI} */
 let faustUI;
 let poly_flag = "OFF";
 let ftz_flag = "2";
@@ -700,7 +702,7 @@ const init = async () => {
         FaustPolyDspGenerator,
         LibFaust
     } = await import("@grame/faustwasm");
-    FaustUI = (await import("@shren/faust-ui")).FaustUI;
+    FaustUI = (await import("@grame/faust-ui")).FaustUI;
     // Init Faust compiler and node factory 
     const module = await instantiateFaustModuleFromFile(jsURL, dataURL, wasmURL);
     // const module = await instantiateFaustModule();

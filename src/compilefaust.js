@@ -6,7 +6,9 @@
 
 import { dsp_code } from "./faustlive";
 import { activateAudioInput, audio_input, buffer_size, checkPolyphonicDSP, ftz_flag, loadDSPState, poly_flag, poly_nvoices, rendering_mode, sample_format, resetAudioInput } from "./runfaust";
-import { FaustUI } from "@shren/faust-ui";
+import { FaustUI } from "@grame/faust-ui";
+// The ES module build of faust-ui does not load its styles
+import "@grame/faust-ui/dist/esm/index.css";
 
 var isWebKitAudio = (typeof (webkitAudioContext) !== "undefined");
 var isWasm = (typeof (WebAssembly) !== "undefined");
