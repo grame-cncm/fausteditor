@@ -347,6 +347,21 @@ export function savePageState() {
 }
 
 /**
+ * Apply the settings given in the page's URL. Called after loadPageState(),
+ * so that they take precedence over the settings restored from local storage.
+ * The settings are this module's variables: they can only be assigned here.
+ * @param {URLSearchParams} params
+ */
+export function applyUrlSettings(params) {
+    if (params.has('buffer')) buffer_size = Number(params.get('buffer')) || buffer_size;
+    if (params.has('poly')) poly_flag = params.get('poly').toUpperCase();
+    if (params.has('nvoices')) poly_nvoices = Number(params.get('nvoices')) || poly_nvoices;
+    if (params.has('ftz')) ftz_flag = params.get('ftz');
+    if (params.has('rendering')) rendering_mode = params.get('rendering');
+    if (params.has('sample')) sample_format = params.get('sample');
+}
+
+/**
  * Sync configuration menus with the in-memory runtime state.
  */
 export function restoreMenus() {
@@ -358,8 +373,11 @@ export function restoreMenus() {
     restoreMenu("selectedRenderingMode", rendering_mode);
     restoreMenu("selectedSampleFormat", sample_format);
 
-    if (rendering_mode === "AudioWorklet") {
-        document.getElementById("selectedBuffer").disabled = true;
+    // Called twice at startup (local storage, then the URL): the second call
+    // may leave AudioWorklet, so the buffer menu is enabled again then
+    const worklet = rendering_mode === "AudioWorklet";
+    document.getElementById("selectedBuffer").disabled = worklet;
+    if (worklet) {
         buffer_size = 128;
         restoreMenu("selectedBuffer", buffer_size);
     }

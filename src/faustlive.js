@@ -29,6 +29,7 @@ import { deleteQrCode, updateQrCode, cancelLoader, changeArchs, onEnterKey } fro
 import { getSHAKey, sendPrecompileRequest } from "./utils/export-lib";
 import {
     activateMIDIInput,
+    applyUrlSettings,
     loadPageState,
     restoreMenus,
     saveDSPState,
@@ -303,7 +304,7 @@ export function loadFaustCode() {
 // nvoices=4|8|16|32|64|128
 // ftz=0|1|2
 // rendering=ScriptProcessor|AudioWorklet
-// format=float|double
+// sample=float|double
 // code=<dsp-code-url>
 // inline=<base64url-encoded-faust>
 //
@@ -319,14 +320,7 @@ function configureEditorFromUrlParams() {
     var params = new URLSearchParams(window.location.search);
 
     // Restore internal state
-    if (params.has('buffer')) buffer_size = params.get('buffer');
-    if (params.has('poly')) {
-        poly_flag = params.get('poly').toUpperCase();
-    }
-    if (params.has('nvoices')) poly_nvoices = params.get('nvoices');
-    if (params.has('ftz')) ftz_flag = params.get('ftz');
-    if (params.has('rendering')) rendering_mode = params.get('rendering');
-    if (params.has('sample')) sample_format = params.get('sample');
+    applyUrlSettings(params);
 
     // And reflect it in the menus
     restoreMenus();
@@ -848,9 +842,6 @@ window.addEventListener('touchstart', function () {
 function init() {
     console.log('FaustEditor: version 1.10.0');
 
-    // Try to load code from current URL
-    configureEditorFromUrlParams();
-
     // Configure editor
     configureDropZone('myDropZone');
     wireUiEvents();
@@ -870,6 +861,9 @@ function init() {
 
     // Load page state
     loadPageState();
+
+    // Then the settings and code given in the URL, which take precedence
+    configureEditorFromUrlParams();
 
     // Restore 'save DSP control parameters' checkbox state
     document.getElementById('dspstorage').checked =
