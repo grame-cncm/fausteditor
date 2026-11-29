@@ -1,7 +1,7 @@
 {
     "name": "fausteditor",
     "private": true,
-    "version": "1.10.0",
+    "version": "1.10.1",
     "description": "A simple Faust editor for the web",
     "scripts": {
         "dev": "vite",
@@ -16,7 +16,7 @@
     "dependencies": {
         "@fortawesome/fontawesome-free": "^6.4.0",
         "@grame/faust-ui": "^1.2.0",
-        "@grame/faustwasm": "^0.23.0",
+        "@grame/faustwasm": "^0.23.1",
         "codemirror": "^5.58.2",
         "qrcode": "^1.5.3",
         "tippy.js": "^5.2.1"
