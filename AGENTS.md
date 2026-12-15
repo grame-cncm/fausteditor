@@ -14,7 +14,7 @@ The Faust Editor, published at [fausteditor.grame.fr](https://fausteditor.grame.
 - `src/compilefaust.js` — compiles the code with faustwasm and creates the node, mono or polyphonic, ScriptProcessor or AudioWorklet, and its faust-ui interface.
 - `src/runfaust.js` — the settings: buffer size, polyphony, rendering mode, sample format, audio input, MIDI, and what is kept in `localStorage`.
 - `src/faustlive-wasm.js` — the script of `faustlive-wasm.html`.
-- `src/utils/` — `network.js` (`fetch` with a timeout), `local-storage.js`, `web-midi-api.js`, and `export-lib.js` / `export-ui.js`, the client of the FaustWeb export service (`https://faustservice.inria.fr` by default, set in `index.html`), which compiles the DSP for native targets on the server.
+- `src/utils/` — `network.js` (`fetch` with a timeout), `local-storage.js`, `web-midi-api.js`, and `export-lib.js` / `export-ui.js`, the client of the FaustWeb export service (`https://faustservice.inria.fr` by default, set in `index.html`), which compiles the DSP for native targets on the server, and `terms-of-use.js`, the terms of use of that service (the dialog `#termswrapper` of `index.html`).
 - `src/codemirror/` — the Faust mode, its completion and snippets. `faustsnippets.js` is generated: see the README.
 - `css/`, `images/` — styles and the README's screenshots.
 - `docs/` — notes on the refactoring of October 2025 (`changes-summary.md`, `docs/steps/`). They describe what was done then, not the current state.
@@ -47,6 +47,7 @@ Every push to `master` deploys: `.github/workflows/main.yml` runs `npm install` 
 - The Faust libraries come with the compiler (inside `libfaust-wasm.data`); the editor does not serve them.
 - The ES module build of faust-ui does not load its own styles: a page that uses it imports `@grame/faust-ui/dist/esm/index.css` next to it.
 - No new runtime dependency without the maintainer's approval.
+- Nothing is sent to the export service before the user accepts its terms of use: every upload of code (`getSHAKey`, which posts to `/filepost`, and what follows it) is preceded by `if (!(await confirmTerms())) return;`. Today these are `exportFaustSource` and `openBlockDiagram` in `src/faustlive.js`; fetching `/targets` sends no code and is not gated. The acceptance is stored in `localStorage` (`FaustEditor`, property `terms_of_use`) with the version of the text, `TERMS_OF_USE_VERSION`: change that version when the text changes, so that it is accepted again.
 
 ## Version and faustwasm updates
 

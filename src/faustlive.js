@@ -27,6 +27,7 @@ import "tippy.js/dist/tippy.css";
 import { fetchText } from "./utils/network";
 import { deleteQrCode, updateQrCode, cancelLoader, changeArchs, onEnterKey } from "./utils/export-ui";
 import { getSHAKey, sendPrecompileRequest } from "./utils/export-lib";
+import { bindTermsOfUse, confirmTerms } from "./utils/terms-of-use";
 import {
     activateMIDIInput,
     applyUrlSettings,
@@ -503,6 +504,9 @@ function wireUiEvents() {
     document.querySelector('#faustuiwrapper .closeBtn')?.addEventListener('click', stopFaustCode);
     document.querySelector('#exportwrapper .closeBtn')?.addEventListener('click', closeExportDialog);
     document.querySelector('#configwrapper .closeBtn')?.addEventListener('click', closeConfigDialog);
+
+    // Every upload to the compilation service asks for its terms of use first.
+    bindTermsOfUse();
 }
 
 // Stop the currently running Faust code
@@ -625,9 +629,11 @@ export function faustDocumentation() {
 
 /**
  * Request the FaustWeb service to render a block diagram for the current DSP.
+ * Nothing is sent until the terms of use of the service are accepted.
  */
 async function openBlockDiagram() {
     if (expandDSP(codeEditor.getValue())) {
+        if (!(await confirmTerms())) return;
         console.log('open block diagram visualisation');
         try {
             const sha = await getSHAKey(
@@ -741,8 +747,10 @@ async function trigCompilation(key) {
 // compilation if success
 /**
  * Upload the current DSP to FaustWeb and display resulting build artefacts.
+ * Nothing is sent until the terms of use of the service are accepted.
  */
 export async function exportFaustSource() {
+    if (!(await confirmTerms())) return;
     try {
         const sha = await getSHAKey(
             document.getElementById('exportUrl').value,

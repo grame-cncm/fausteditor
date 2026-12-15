@@ -232,3 +232,87 @@ html {
     font-style: italic;
     list-style-type: none;
 }
+
+/* Terms of use of the compilation service: shown over the export dialog */
+
+#termswrapper {
+    z-index: 5;
+}
+
+/* The text scrolls inside the panel, so that its buttons stay in view */
+.termsui {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    margin: 40px auto;
+    padding: 20px;
+    max-width: 720px;
+    width: calc(100% - 80px);
+    max-height: calc(100% - 80px);
+    background-color: white;
+    box-shadow: 3px 3px 5px 0px rgba(75, 81, 122, 0.46);
+}
+
+.termsui h1 {
+    text-align: center;
+    font-size: 1.4em;
+    color: hsla(220, 66%, 39%, 0.91);
+}
+
+.termsui h6 {
+    font-size: 1em;
+    margin: 0 0 0.5em 0;
+}
+
+.terms-text {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 8px;
+    font-size: 0.85em;
+    line-height: 1.4;
+}
+
+/* The pages style strong as underlined; the terms keep it bold */
+.terms-text strong {
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.terms-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.terms-button {
+    padding: 4px 12px;
+    font-family: inherit;
+    font-size: 1em;
+    color: #0069d9;
+    background-color: white;
+    border: 1px solid #0069d9;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.terms-button:hover {
+    background-color: #e8f0fb;
+}
+
+.terms-button-primary {
+    color: #fff;
+    background-color: #0069d9;
+}
+
+.terms-button-primary:hover {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.terms-notice {
+    margin: 0;
+    font-size: 0.8em;
+    color: #555;
+}
