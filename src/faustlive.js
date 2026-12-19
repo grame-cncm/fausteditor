@@ -848,7 +848,7 @@ window.addEventListener('touchstart', function () {
  * Bootstraps the editor once the Faust WASM module is available.
  */
 function init() {
-    console.log('FaustEditor: version 1.10.1');
+    console.log('FaustEditor: version 1.11.0');
 
     // Configure editor
     configureDropZone('myDropZone');
